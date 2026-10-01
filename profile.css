@@ -65,6 +65,13 @@ button:hover {
     background-color: #444;
 }
 
+.sign-out {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: auto;
+}
+
 #message {
     text-align: center;
     margin-top: 15px;

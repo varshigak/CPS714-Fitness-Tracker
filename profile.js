@@ -50,4 +50,10 @@ function loadProfile() {
     }
 }
 
+// Sign out
+function signOut() {
+    localStorage.setItem("isLoggedIn", "false");
+    window.location.href = "login.html";
+}
+
 loadProfile();
