@@ -1,5 +1,6 @@
 const profileForm = document.getElementById("profileForm");
 const message = document.getElementById("message");
+const currentUser = localStorage.getItem("currentUser");
 
 profileForm.addEventListener("submit", function(event) {
     event.preventDefault();
@@ -18,8 +19,8 @@ profileForm.addEventListener("submit", function(event) {
         fitnessLevel: fitnessLevel
     };
 
-    // Save the profile in the browser.
-    localStorage.setItem("userProfile", JSON.stringify(profile));
+    // Save the profile for the current user in the browser.
+    localStorage.setItem(currentUser + "Profile", JSON.stringify(profile));
 
     displayProfile(profile);
 
@@ -35,7 +36,7 @@ function displayProfile(profile) {
 }
 
 function loadProfile() {
-    const savedProfile = localStorage.getItem("userProfile");
+    const savedProfile = localStorage.getItem(currentUser + "Profile");
 
     if (savedProfile) {
         const profile = JSON.parse(savedProfile);
@@ -53,6 +54,7 @@ function loadProfile() {
 // Sign out
 function signOut() {
     localStorage.setItem("isLoggedIn", "false");
+    localStorage.removeItem("currentUser");
     window.location.href = "login.html";
 }
 
