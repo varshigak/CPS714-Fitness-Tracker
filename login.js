@@ -42,7 +42,20 @@ signupForm.addEventListener("submit", function(event) {
         password: password
     };
 
-    localStorage.setItem("user", JSON.stringify(user));
+    // Get existing users or create an empty list
+    const savedUsers = localStorage.getItem("users");
+    let users = [];
+
+    if (savedUsers) {
+        users = JSON.parse(savedUsers);
+    }
+
+    // Add the new user
+    users.push(user);
+
+    // Save the updated list of users
+    localStorage.setItem("users", JSON.stringify(users));
+
     signupForm.reset();
     signupForm.style.display = "none";
     loginForm.style.display = "block";
@@ -55,12 +68,23 @@ loginForm.addEventListener("submit", function(event) {
 
     const email = document.getElementById("loginEmail").value;
     const password = document.getElementById("loginPassword").value;
-    const savedUser = localStorage.getItem("user");
+    const savedUsers = localStorage.getItem("users");
 
-    if (savedUser) {
-        const user = JSON.parse(savedUser);
-        if (email === user.email && password === user.password) {
+    // Check if the email and password match a saved user
+    if (savedUsers) {
+        const users = JSON.parse(savedUsers);
+        let foundUser = null;
+
+        for (let i = 0; i < users.length; i++) {
+            if (email === users[i].email && password === users[i].password) {
+                foundUser = users[i];
+            }
+        }
+
+        // Log in the user and set current user
+        if (foundUser) {
             localStorage.setItem("isLoggedIn", "true");
+            localStorage.setItem("currentUser", foundUser.email);
             window.location.href = "profile.html";
         } else {
             message.textContent = "Incorrect email or password.";
