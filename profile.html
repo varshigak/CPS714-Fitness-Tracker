@@ -3,60 +3,321 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Profile - Fitness Tracker</title>
+    <title>User Profile | Fitness Tracker</title>
     <link rel="stylesheet" href="profile.css">
 </head>
+
 <body>
 
-    <div class="profile-container">
-        <h1>User Profile</h1>
-        <p class="subtitle">Update your personal and fitness information.</p>
+    <main class="main-content">
 
-        <form id="profileForm">
-            <div class="form-group">
-                <label for="name">Name</label>
-                <input type="text" id="name" placeholder="Enter your name" required>
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">FITNESS TRACKER</p>
+                <h1>Your Profile</h1>
+                <p class="header-description">
+                    Manage your personal and fitness information.
+                </p>
             </div>
 
-            <div class="form-group">
-                <label for="age">Age</label>
-                <input type="number" id="age" placeholder="Enter your age" min="1" max="120" required>
+            <div class="avatar">
+                SB
             </div>
+        </header>
 
-            <div class="form-group">
-                <label for="height">Height (cm)</label>
-                <input type="number" id="height" placeholder="Enter your height" min="1" required>
-            </div>
 
-            <div class="form-group">
-                <label for="weight">Weight (kg)</label>
-                <input type="number" id="weight" placeholder="Enter your weight" min="1" step="0.1" required>
-            </div>
+        <div class="content-grid">
 
-            <div class="form-group">
-                <label for="fitnessLevel">Fitness Level</label>
-                <select id="fitnessLevel" required>
-                    <option value="">Select fitness level</option>
-                    <option value="Beginner">Beginner</option>
-                    <option value="Intermediate">Intermediate</option>
-                    <option value="Advanced">Advanced</option>
-                </select>
-            </div>
+            <section class="profile-summary">
 
-            <button type="submit">Save Profile</button>
-            <p id="message"></p>
-        </form>
+                <div class="profile-avatar">
+                    <span id="profileInitial">S</span>
+                </div>
 
-        <div class="saved-profile" id="savedProfile">
-            <h2>Profile Information</h2>
-            <p><strong>Name:</strong> <span id="displayName">-</span></p>
-            <p><strong>Age:</strong> <span id="displayAge">-</span></p>
-            <p><strong>Height:</strong> <span id="displayHeight">-</span></p>
-            <p><strong>Weight:</strong> <span id="displayWeight">-</span></p>
-            <p><strong>Fitness Level:</strong> <span id="displayFitnessLevel">-</span></p>
+                <h2 id="profileName">Your Name</h2>
+
+                <p class="member-text">
+                    Fitness Tracker Member
+                </p>
+
+                <div class="level-badge">
+                    <span class="level-dot"></span>
+                    <span id="profileLevel">No level selected</span>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="quick-stats">
+
+                    <div class="quick-stat">
+                        <span class="stat-number" id="profileAge">—</span>
+                        <span class="stat-label">AGE</span>
+                    </div>
+
+                    <div class="quick-stat">
+                        <span class="stat-number" id="profileHeight">—</span>
+                        <span class="stat-label">HEIGHT</span>
+                    </div>
+
+                    <div class="quick-stat">
+                        <span class="stat-number" id="profileWeight">—</span>
+                        <span class="stat-label">WEIGHT</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <section class="form-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <p class="eyebrow">PROFILE SETTINGS</p>
+                        <h2>Personal Information</h2>
+                        <p>
+                            Update your details and fitness information.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <form id="profileForm">
+
+                    <div class="field">
+
+                        <label for="name">
+                            FULL NAME
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            placeholder="Enter your full name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="field">
+
+                            <label for="age">
+                                AGE
+                            </label>
+
+                            <input
+                                type="number"
+                                id="age"
+                                placeholder="e.g. 22"
+                                min="1"
+                                max="120"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="fitnessLevel">
+                                FITNESS LEVEL
+                            </label>
+
+                            <select id="fitnessLevel" required>
+
+                                <option value="">
+                                    Select level
+                                </option>
+
+                                <option value="Beginner">
+                                    Beginner
+                                </option>
+
+                                <option value="Intermediate">
+                                    Intermediate
+                                </option>
+
+                                <option value="Advanced">
+                                    Advanced
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="field">
+
+                            <label for="height">
+                                HEIGHT
+                            </label>
+
+                            <div class="unit-input">
+
+                                <input
+                                    type="number"
+                                    id="height"
+                                    placeholder="170"
+                                    min="1"
+                                    required
+                                >
+
+                                <span>cm</span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="weight">
+                                WEIGHT
+                            </label>
+
+                            <div class="unit-input">
+
+                                <input
+                                    type="number"
+                                    id="weight"
+                                    placeholder="70"
+                                    min="1"
+                                    step="0.1"
+                                    required
+                                >
+
+                                <span>kg</span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-footer">
+
+                        <p id="message"></p>
+
+                        <button type="submit">
+                            Save Changes
+                            <span>→</span>
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
         </div>
-    </div>
+
+
+        <section class="details-section">
+
+            <div class="details-heading">
+
+                <div>
+                    <p class="eyebrow">OVERVIEW</p>
+                    <h2>Your Fitness Details</h2>
+                </div>
+
+                <div class="status">
+                    <span></span>
+                    Profile Active
+                </div>
+
+            </div>
+
+
+            <div class="details-grid">
+
+                <div class="detail-card">
+
+                    <div class="detail-number">
+                        01
+                    </div>
+
+                    <div>
+                        <p>FULL NAME</p>
+                        <h3 id="displayName">Not set</h3>
+                    </div>
+
+                </div>
+
+
+                <div class="detail-card">
+
+                    <div class="detail-number">
+                        02
+                    </div>
+
+                    <div>
+                        <p>AGE</p>
+                        <h3 id="displayAge">Not set</h3>
+                    </div>
+
+                </div>
+
+
+                <div class="detail-card">
+
+                    <div class="detail-number">
+                        03
+                    </div>
+
+                    <div>
+                        <p>HEIGHT</p>
+                        <h3 id="displayHeight">Not set</h3>
+                    </div>
+
+                </div>
+
+
+                <div class="detail-card">
+
+                    <div class="detail-number">
+                        04
+                    </div>
+
+                    <div>
+                        <p>WEIGHT</p>
+                        <h3 id="displayWeight">Not set</h3>
+                    </div>
+
+                </div>
+
+
+                <div class="detail-card">
+
+                    <div class="detail-number">
+                        05
+                    </div>
+
+                    <div>
+                        <p>FITNESS LEVEL</p>
+                        <h3 id="displayFitnessLevel">Not set</h3>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
 
     <script src="profile.js"></script>
+
 </body>
 </html>
