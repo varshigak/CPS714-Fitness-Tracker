@@ -91,3 +91,85 @@ button:hover {
 .saved-profile p {
     margin: 8px 0;
 }
+
+
+/* --- Top-Right Hamburger Menu --- */
+.menu-dropdown {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+/* Three-line button */
+.menu-btn {
+    width: auto !important;
+    background-color: #222;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    font-size: 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.menu-btn:hover {
+    background-color: #444;
+}
+
+/* Dropdown Content Box */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 45px;
+    background-color: white;
+    min-width: 190px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    overflow: hidden;
+}
+
+/* Toggle visibility class */
+.dropdown-content.show {
+    display: block;
+}
+
+.dropdown-content a {
+    color: #222;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.dropdown-content a:hover {
+    background-color: #f4f6f8;
+}
+
+.dropdown-content hr {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 0;
+}
+
+.dropdown-content .dropdown-signout {
+    width: 100% !important;
+    background-color: transparent !important;
+    color: #dc3545 !important;
+    border: none;
+    padding: 12px 16px !important;
+    text-align: left;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 0 !important;
+}
+
+.dropdown-content .dropdown-signout:hover {
+    background-color: #fff0f0 !important;
+}

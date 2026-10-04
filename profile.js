@@ -58,4 +58,22 @@ function signOut() {
     window.location.href = "login.html";
 }
 
+// Toggle the dropdown menu
+function toggleMenu() {
+    document.getElementById("dropdownContent").classList.toggle("show");
+}
+
+// Close menu if user clicks outside of it
+window.onclick = function(event) {
+    if (!event.target.matches('.menu-btn')) {
+        const dropdowns = document.getElementsByClassName("dropdown-content");
+        for (let i = 0; i < dropdowns.length; i++) {
+            let openDropdown = dropdowns[i];
+            if (openDropdown.classList.contains('show')) {
+                openDropdown.classList.remove('show');
+            }
+        }
+    }
+};
+
 loadProfile();
