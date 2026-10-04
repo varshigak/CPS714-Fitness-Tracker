@@ -8,7 +8,17 @@
 </head>
 <body>
 
-    <button class="sign-out" onclick="signOut()">Sign Out</button>
+    <!-- Hamburger Menu -->
+    <div class="menu-dropdown">
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        <div id="dropdownContent" class="dropdown-content">
+            <a href="profile.html">👤 User Profile</a>
+            <a href="workout.html">🏋️ Workout Tracker</a>
+            <!-- Easily add future tabs here (e.g., <a href="goals.html">🎯 Goals</a>) -->
+            <hr>
+            <button onclick="signOut()" class="dropdown-signout">Sign Out</button>
+        </div>
+    </div>
 
     <div class="profile-container">
         <h1>User Profile</h1>
