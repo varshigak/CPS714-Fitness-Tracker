@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workout History - Fitness Tracker</title>
+    <link rel="stylesheet" href="history.css">
+</head>
+<body>
+    <div class="menu-dropdown">
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        <div id="dropdownContent" class="dropdown-content">
+            <a href="profile.html">👤 User Profile</a>
+            <a href="workout.html">🏋️ Workout Tracker</a>
+            <a href="goals.html">🎯 Fitness Goals</a>
+            <a href="history.html">📋 Workout History</a>
+            <hr>
+            <button onclick="signOut()" class="dropdown-signout">Sign Out</button>
+        </div>
+    </div>
+    <div class="history-container">
+        <h1>Workout History</h1>
+        <p class="subtitle">View your previously logged exercises.</p>
+        <div id="workoutList">
+            <p class="empty-msg">No workouts logged yet.</p>
+        </div>
+    </div>
+    <script src="history.js"></script>
+</body>
+</html>
