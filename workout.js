@@ -86,10 +86,57 @@ function loadWorkouts() {
             <h3>${workout.exerciseType} <span style="font-size:12px; color:#777; font-weight:normal;">(${workout.date})</span></h3>
             <p><strong>Sets:</strong> ${workout.sets} | <strong>Reps:</strong> ${workout.reps} | <strong>Weight:</strong> ${workout.weight} kg</p>
             <p><strong>Duration:</strong> ${workout.duration} mins | <strong>Distance:</strong> ${workout.distance} km</p>
+            <button class="edit-btn" onclick="editWorkout(${workout.id})">Edit</button>
             <button class="delete-btn" onclick="deleteWorkout(${workout.id})">Delete</button>
         `;
         workoutList.appendChild(card);
     });
+}
+
+// Edit workout: Populate form with existing data and remove old entry
+function editWorkout(id) {
+    const savedWorkouts = localStorage.getItem(currentUser + "_Workouts");
+    if (!savedWorkouts) return;
+
+    let workouts = JSON.parse(savedWorkouts);
+    const workoutToEdit = workouts.find(w => w.id === id);
+    if (!workoutToEdit) return;
+
+    // Populate form fields
+    const exerciseSelect = document.getElementById("exerciseType");
+    const customGroup = document.getElementById("customExerciseGroup");
+    const customInput = document.getElementById("customExercise");
+
+    // Check if it's in the dropdown options or custom
+    let optionExists = false;
+    for (let i = 0; i < exerciseSelect.options.length; i++) {
+        if (exerciseSelect.options[i].value === workoutToEdit.exerciseType) {
+            optionExists = true;
+            break;
+        }
+    }
+
+    if (optionExists) {
+        exerciseSelect.value = workoutToEdit.exerciseType;
+        customGroup.style.display = "none";
+        customInput.required = false;
+        customInput.value = "";
+    } else {
+        exerciseSelect.value = "Other";
+        customGroup.style.display = "block";
+        customInput.required = true;
+        customInput.value = workoutToEdit.exerciseType;
+    }
+
+    document.getElementById("sets").value = workoutToEdit.sets;
+    document.getElementById("reps").value = workoutToEdit.reps;
+    document.getElementById("weight").value = workoutToEdit.weight;
+    document.getElementById("duration").value = workoutToEdit.duration;
+    document.getElementById("distance").value = workoutToEdit.distance;
+
+    // Delete the old workout so saving submits it as an updated entry
+    deleteWorkout(id);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 // Delete workout by ID
