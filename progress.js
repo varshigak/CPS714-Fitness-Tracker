@@ -184,6 +184,98 @@ recentItems.forEach((workout) => {
   recent.appendChild(row);
 });
 
+// Weekly activity goal
+const activityKey = currentUser + "_WeeklyActivityGoal";
+let activityGoal = Number(localStorage.getItem(activityKey)) || 0;
+
+// Calculate total workout minutes completed this week
+let weeklyMinutes = 0;
+for (const workout of weekly) {
+  weeklyMinutes += Number(workout.duration) || 0;
+}
+
+// Display the weekly minutes of activity completed and the activity goal
+document.getElementById("weeklyMinutes").textContent = weeklyMinutes;
+document.getElementById("activityGoal").value = activityGoal || "";
+
+function updateActivityGoal() {
+  document.getElementById("activityGoalDisplay").textContent = activityGoal;
+
+  // Calculate how much of the goal has been completed
+  let progress = 0;
+
+  if (activityGoal > 0) {
+    progress = (weeklyMinutes / activityGoal) * 100;
+  }
+
+  // Update the progress bar
+  document.getElementById("activityProgress").style.width =
+    Math.min(progress, 100) + "%";
+}
+
+// Save the weekly activity goal when the form is submitted
+document.getElementById("activityForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const value = Number(document.getElementById("activityGoal").value);
+
+  // Make sure the goal is a positive number
+  if (!Number.isInteger(value) || value < 1) {
+    alert("Enter a valid number of minutes.");
+    return;
+  }
+
+  activityGoal = value;
+  localStorage.setItem(activityKey, String(value));
+  updateActivityGoal();
+});
+
+// Retrieve the users personal goal and its status of completion
+const personalKey = currentUser + "_PersonalFitnessGoal";
+const completedKey = currentUser + "_PersonalGoalCompleted";
+
+let personalGoal = localStorage.getItem(personalKey) || "";
+let completed = localStorage.getItem(completedKey) === "true";
+
+document.getElementById("personalGoal").value = personalGoal;
+
+// Display the users personal goal and its status of completion
+function updatePersonalGoal() {
+  if (personalGoal) {
+    document.getElementById("personalGoalDisplay").textContent =
+      personalGoal + (completed ? ": Completed" : ": In Progress");
+  } else {
+    document.getElementById("personalGoalDisplay").textContent = "No goal set.";
+  }
+  document.getElementById("personalGoalCompleted").checked = completed;
+}
+
+// Save the personal goal when form is submitted
+document.getElementById("personalForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const value = document.getElementById("personalGoal").value.trim();
+
+  if (!value) return;
+
+  // Reset completion status if user enters a different goal
+  if (value !== personalGoal) {
+    completed = false;
+    localStorage.setItem(completedKey, "false");
+  }
+
+  personalGoal = value;
+  localStorage.setItem(personalKey, value);
+  updatePersonalGoal();
+});
+
+// Save the completion status when the user uses the checkbox
+document.getElementById("personalGoalCompleted").addEventListener("change", (event) => {
+  completed = event.target.checked;
+  localStorage.setItem(completedKey, String(completed));
+  updatePersonalGoal();
+});
+
 function toggleMenu() {
   document.getElementById("dropdownContent").classList.toggle("show");
 }
@@ -201,3 +293,5 @@ document.addEventListener("click", (event) => {
 });
 
 updateGoal();
+updateActivityGoal();
+updatePersonalGoal();
