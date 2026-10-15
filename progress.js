@@ -1,139 +1,155 @@
-
 const currentUser = localStorage.getItem("currentUser");
 
 if (!currentUser || localStorage.getItem("isLoggedIn") !== "true") {
-    window.location.href = "login.html";
+  window.location.href = "login.html";
 }
 
-const workouts = JSON.parse(localStorage.getItem(currentUser + "_Workouts") || "[]");
+const workouts = JSON.parse(
+  localStorage.getItem(currentUser + "_Workouts") || "[]",
+);
 const goalKey = currentUser + "_WeeklyWorkoutGoal";
 let weeklyGoal = Number(localStorage.getItem(goalKey)) || 3;
 
 function dateKey(date) {
-    return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+  return (
+    date.getFullYear() +
+    "-" +
+    String(date.getMonth() + 1).padStart(2, "0") +
+    "-" +
+    String(date.getDate()).padStart(2, "0")
+  );
 }
 
 function parseWorkoutDate(workout) {
-    // Existing workout.js saves dates in the browser's local date format.
-    const parts = String(workout.date || "").split("/");
-    if (parts.length === 3) {
-        const month = Number(parts[0]);
-        const day = Number(parts[1]);
-        const year = Number(parts[2]);
-        if (month >= 1 && month <= 12 && day >= 1 && day <= 31 && year >= 2000) {
-            const parsed = new Date(year, month - 1, day);
-            if (parsed.getMonth() === month - 1 && parsed.getDate() === day) return parsed;
-        }
+  // Existing workout.js saves dates in the browser's local date format.
+  const parts = String(workout.date || "").split("/");
+  if (parts.length === 3) {
+    const month = Number(parts[0]);
+    const day = Number(parts[1]);
+    const year = Number(parts[2]);
+    if (month >= 1 && month <= 12 && day >= 1 && day <= 31 && year >= 2000) {
+      const parsed = new Date(year, month - 1, day);
+      if (parsed.getMonth() === month - 1 && parsed.getDate() === day)
+        return parsed;
     }
-    const parsed = new Date(workout.date);
-    return isNaN(parsed.getTime()) ? null : parsed;
+  }
+  const parsed = new Date(workout.date);
+  return isNaN(parsed.getTime()) ? null : parsed;
 }
 
 const today = new Date();
-const weekStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+const weekStart = new Date(
+  today.getFullYear(),
+  today.getMonth(),
+  today.getDate(),
+);
 weekStart.setDate(weekStart.getDate() - ((weekStart.getDay() + 6) % 7));
 
 const nextWeek = new Date(weekStart);
 nextWeek.setDate(nextWeek.getDate() + 7);
 
-const datedWorkouts = workouts.map(workout => ({
-    ...workout,
-    parsedDate: parseWorkoutDate(workout)
+const datedWorkouts = workouts.map((workout) => ({
+  ...workout,
+  parsedDate: parseWorkoutDate(workout),
 }));
 
-const weekly = datedWorkouts.filter(workout =>
+const weekly = datedWorkouts.filter(
+  (workout) =>
     workout.parsedDate &&
     workout.parsedDate >= weekStart &&
-    workout.parsedDate < nextWeek
+    workout.parsedDate < nextWeek,
 );
 
 const activeDays = new Set(
-    datedWorkouts
-        .filter(workout => workout.parsedDate)
-        .map(workout => dateKey(workout.parsedDate))
+  datedWorkouts
+    .filter((workout) => workout.parsedDate)
+    .map((workout) => dateKey(workout.parsedDate)),
 ).size;
 
 const minutes = workouts.reduce(
-    (sum, workout) => sum + (Number(workout.duration) || 0),
-    0
+  (sum, workout) => sum + (Number(workout.duration) || 0),
+  0,
 );
 
 document.getElementById("totalWorkouts").textContent = workouts.length;
 document.getElementById("activeDays").textContent = activeDays;
-document.getElementById("totalMinutes").innerHTML = minutes.toLocaleString() + ' <small>min</small>';
+document.getElementById("totalMinutes").innerHTML =
+  minutes.toLocaleString() + " <small>min</small>";
 document.getElementById("weeklyWorkouts").textContent = weekly.length;
 document.getElementById("weeklyCount").textContent = weekly.length;
 document.getElementById("weeklyGoal").value = weeklyGoal;
 
 function updateGoal() {
-    document.getElementById("weeklyGoalDisplay").textContent = weeklyGoal;
+  document.getElementById("weeklyGoalDisplay").textContent = weeklyGoal;
 
-    document.getElementById("goalProgress").style.width =
-        Math.min(100, weekly.length / weeklyGoal * 100) + "%";
+  document.getElementById("goalProgress").style.width =
+    Math.min(100, (weekly.length / weeklyGoal) * 100) + "%";
 
-    document.getElementById("goalMessage").textContent =
-        weekly.length >= weeklyGoal
-            ? "You reached your weekly goal!"
-            : (weeklyGoal - weekly.length) + " more workout(s) to reach your goal this week.";
+  document.getElementById("goalMessage").textContent =
+    weekly.length >= weeklyGoal
+      ? "You reached your weekly goal!"
+      : weeklyGoal -
+        weekly.length +
+        " more workout(s) to reach your goal this week.";
 }
 
-document.getElementById("goalForm").addEventListener("submit", event => {
-    event.preventDefault();
+document.getElementById("goalForm").addEventListener("submit", (event) => {
+  event.preventDefault();
 
-    const value = Number(document.getElementById("weeklyGoal").value);
+  const value = Number(document.getElementById("weeklyGoal").value);
 
-    if (!Number.isInteger(value) || value < 1 || value > 21) return;
+  if (!Number.isInteger(value) || value < 1 || value > 21) return;
 
-    weeklyGoal = value;
-    localStorage.setItem(goalKey, String(value));
+  weeklyGoal = value;
+  localStorage.setItem(goalKey, String(value));
 
-    document.getElementById("saveMessage").textContent = "Goal saved!";
-    updateGoal();
+  document.getElementById("saveMessage").textContent = "Goal saved!";
+  updateGoal();
 });
 
 const chart = document.getElementById("weeklyChart");
 const days = [];
 
 for (let offset = 6; offset >= 0; offset--) {
-    const date = new Date(
-        today.getFullYear(),
-        today.getMonth(),
-        today.getDate() - offset
-    );
+  const date = new Date(
+    today.getFullYear(),
+    today.getMonth(),
+    today.getDate() - offset,
+  );
 
-    const count = datedWorkouts.filter(workout =>
-        workout.parsedDate &&
-        dateKey(workout.parsedDate) === dateKey(date)
-    ).length;
+  const count = datedWorkouts.filter(
+    (workout) =>
+      workout.parsedDate && dateKey(workout.parsedDate) === dateKey(date),
+  ).length;
 
-    days.push({date, count});
+  days.push({ date, count });
 }
 
-const maxCount = Math.max(1, ...days.map(day => day.count));
+const maxCount = Math.max(1, ...days.map((day) => day.count));
 
-days.forEach(day => {
-    const col = document.createElement("div");
-    col.className = "chart-col";
+days.forEach((day) => {
+  const col = document.createElement("div");
+  col.className = "chart-col";
 
-    const count = document.createElement("strong");
-    count.textContent = day.count;
+  const count = document.createElement("strong");
+  count.textContent = day.count;
 
-    const area = document.createElement("div");
-    area.className = "bar-area";
+  const area = document.createElement("div");
+  area.className = "bar-area";
 
-    const bar = document.createElement("div");
-    bar.className = "bar";
-    bar.style.height = (day.count / maxCount * 100) + "%";
+  const bar = document.createElement("div");
+  bar.className = "bar";
+  bar.style.height = (day.count / maxCount) * 100 + "%";
 
-    area.appendChild(bar);
+  area.appendChild(bar);
 
-    const label = document.createElement("span");
-    label.textContent = day.date.toLocaleDateString(undefined, {
-        weekday: "short"
-    });
+  const label = document.createElement("span");
+  label.textContent = day.date.toLocaleDateString(undefined, {
+    weekday: "short",
+  });
 
-    col.append(count, area, label);
-    chart.appendChild(col);
+  col.append(count, area, label);
+  chart.appendChild(col);
 });
 
 const recent = document.getElementById("recentWorkouts");
@@ -142,49 +158,46 @@ recent.replaceChildren();
 const recentItems = datedWorkouts.slice().reverse().slice(0, 5);
 
 if (!recentItems.length) {
-    const empty = document.createElement("p");
-    empty.className = "muted";
-    empty.textContent = "No workouts recorded yet. Log one to see your progress.";
-    recent.appendChild(empty);
+  const empty = document.createElement("p");
+  empty.className = "muted";
+  empty.textContent = "No workouts recorded yet. Log one to see your progress.";
+  recent.appendChild(empty);
 }
 
-recentItems.forEach(workout => {
-    const row = document.createElement("div");
-    row.className = "workout-row";
+recentItems.forEach((workout) => {
+  const row = document.createElement("div");
+  row.className = "workout-row";
 
-    const info = document.createElement("div");
+  const info = document.createElement("div");
 
-    const name = document.createElement("div");
-    name.className = "workout-name";
-    name.textContent = workout.exerciseType || "Workout";
+  const name = document.createElement("div");
+  name.className = "workout-name";
+  name.textContent = workout.exerciseType || "Workout";
 
-    const meta = document.createElement("div");
-    meta.className = "workout-meta";
-    meta.textContent =
-        (workout.date || "Unknown date") +
-        " · " +
-        (workout.duration || 0) +
-        " min";
+  const meta = document.createElement("div");
+  meta.className = "workout-meta";
+  meta.textContent =
+    (workout.date || "Unknown date") + " · " + (workout.duration || 0) + " min";
 
-    info.append(name, meta);
-    row.appendChild(info);
-    recent.appendChild(row);
+  info.append(name, meta);
+  row.appendChild(info);
+  recent.appendChild(row);
 });
 
 function toggleMenu() {
-    document.getElementById("dropdownContent").classList.toggle("show");
+  document.getElementById("dropdownContent").classList.toggle("show");
 }
 
 function signOut() {
-    localStorage.setItem("isLoggedIn", "false");
-    localStorage.removeItem("currentUser");
-    window.location.href = "login.html";
+  localStorage.setItem("isLoggedIn", "false");
+  localStorage.removeItem("currentUser");
+  window.location.href = "login.html";
 }
 
-document.addEventListener("click", event => {
-    if (!event.target.closest(".menu-dropdown")) {
-        document.getElementById("dropdownContent").classList.remove("show");
-    }
+document.addEventListener("click", (event) => {
+  if (!event.target.closest(".menu-dropdown")) {
+    document.getElementById("dropdownContent").classList.remove("show");
+  }
 });
 
 updateGoal();
