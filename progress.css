@@ -224,6 +224,21 @@ button {
   color: #347c54;
 }
 
+.goals-card {
+  margin-top: 22px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.checkbox-label input {
+  width: auto;
+}
+
 .recent {
   margin-top: 22px;
 }

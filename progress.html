@@ -59,51 +59,82 @@
                 <small>Workouts logged</small>
             </article>
         </section>
-        <section class="columns">
-            <article class="card">
-                <div class="card-top">
-                    <div>
-                        <span class="eyebrow">LAST 7 DAYS</span>
-                        <h2>Weekly activity</h2>
-                    </div>
-                    <span class="hint">Workouts per day</span>
+        <article class="card">
+            <div class="card-top">
+                <div>
+                    <span class="eyebrow">LAST 7 DAYS</span>
+                    <h2>Weekly activity</h2>
                 </div>
-                <div aria-label="Workout count for the past seven days"
-                     class="chart"
-                     id="weeklyChart">
+                <span class="hint">Workouts per day</span>
+            </div>
+            <div aria-label="Workout count for the past seven days"
+                 class="chart"
+                 id="weeklyChart">
+            </div>
+            <p class="muted">
+                Counts workouts logged on each day, not individual sets.
+            </p>
+        </article>
+        <article class="card goals-card">
+            <span class="eyebrow">STAY CONSISTENT</span>
+            <h2>Fitness goals</h2>
+            <h3>Weekly workout goal</h3>
+            <p>
+                <span id="weeklyCount">0</span>
+                /
+                <span id="weeklyGoalDisplay">3</span>
+                workouts
+            </p>
+            <div class="track">
+                <div id="goalProgress"></div>
+            </div>
+            <p class="muted" id="goalMessage"></p>
+            <form id="goalForm">
+                <label for="weeklyGoal">Your weekly goal</label>
+                <div class="inline">
+                    <input id="weeklyGoal"
+                           max="21"
+                           min="1"
+                           required
+                           type="number" />
+                    <button type="submit">Save goal</button>
                 </div>
-                <p class="muted">
-                    Counts workouts logged on each day, not individual sets.
-                </p>
-            </article>
-            <article class="card">
-                <span class="eyebrow">STAY CONSISTENT</span>
-                <h2>Weekly workout goal</h2>
-                <div class="goal-number">
-                    <strong id="weeklyCount">0</strong>
-                    <span>
-                        /
-                        <span id="weeklyGoalDisplay">3</span> workouts
-                    </span>
+            </form>
+            <p id="saveMessage" role="status"></p>
+            <h3>Weekly activity goal</h3>
+            <p>
+                <span id="weeklyMinutes">0</span>
+                /
+                <span id="activityGoalDisplay">0</span>
+                minutes
+            </p>
+            <div class="track">
+                <div id="activityProgress"></div>
+            </div>
+            <form id="activityForm">
+                <label for="activityGoal">Weekly activity goal (minutes)</label>
+                <div class="inline">
+                    <input id="activityGoal" min="1" required type="number" />
+                    <button type="submit">Save goal</button>
                 </div>
-                <div class="track">
-                    <div id="goalProgress"></div>
+            </form>
+            <h3>Overall personal fitness goal</h3>
+            <p class="muted" id="personalGoalDisplay">No goal set.</p>
+            <form id="personalForm">
+                <label for="personalGoal">Personal fitness goal</label>
+                <div class="inline">
+                    <input id="personalGoal"
+                           placeholder="e.g. Improve flexibility"
+                           required
+                           type="text" />
+                    <button type="submit">Save goal</button>
                 </div>
-                <p class="muted" id="goalMessage"></p>
-                <form id="goalForm">
-                    <label for="weeklyGoal">Your weekly goal</label>
-                    <div class="inline">
-                        <input id="weeklyGoal"
-                               max="21"
-                               min="1"
-                               required
-                               type="number" />
-                        <button type="submit">Save goal</button>
-                    </div>
-                </form>
-                <p id="saveMessage" role="status"></p>
-            </article>
-        </section>
+            </form>
+            <label class="checkbox-label">
+                <input id="personalGoalCompleted" type="checkbox" />
+                Completed
+            </label>
+        </article>
         <section class="card recent">
             <div class="card-top">
                 <div>
