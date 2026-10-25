@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Water Intake | Fitness Tracker</title>
+<link rel="stylesheet" href="water.css">
+</head>
+<body>
+<div class="menu-dropdown">
+  <button class="menu-btn" id="menuButton" aria-label="Open menu" aria-expanded="false">☰</button>
+  <div class="dropdown-content" id="dropdownContent">
+    <a href="profile.html">👤 User Profile</a>
+    <a href="workout.html">🏋️ Workout Tracker</a>
+    <a href="water.html">💧 Water Intake</a>
+    <hr>
+    <button class="dropdown-signout" id="signoutButton">Sign Out</button>
+  </div>
+</div>
+<main class="page">
+  <header class="heading">
+    <span class="eyebrow">DAILY WELLNESS</span>
+    <h1>Stay hydrated<span class="accent">.</span></h1>
+    <p>Build a healthier routine, one glass at a time.</p>
+  </header>
+  <div class="layout">
+    <section class="hero card">
+      <div class="hero-top"><span>YOUR DAILY INTAKE</span><span id="todayLabel"></span></div>
+      <div class="hero-content">
+        <div class="water-graphic" aria-hidden="true"><div class="water-fill" id="waterFill"></div><span>💧</span></div>
+        <div class="progress-copy"><div class="big-number"><span id="totalAmount">0</span><small> ml</small></div>
+        <p>of <span id="goalDisplay">2000</span> ml daily goal</p><div class="progress-track"><div id="progressBar"></div></div>
+        <strong id="percentText">0% complete</strong></div>
+      </div>
+      <p class="encouragement" id="encouragement">Every sip counts. You've got this!</p>
+    </section>
+    <section class="card controls">
+      <h2>Log your water</h2>
+      <p class="muted">Choose a quick amount or enter your own.</p>
+      <div class="quick-buttons">
+        <button type="button" data-amount="150">+ 150 ml</button>
+        <button type="button" data-amount="250">+ 250 ml</button>
+        <button type="button" data-amount="500">+ 500 ml</button>
+      </div>
+      <form id="waterForm">
+        <label for="customAmount">Custom amount (ml)</label>
+        <div class="inline"><input type="number" id="customAmount" min="1" max="10000" step="1" placeholder="e.g. 350" required><button type="submit" class="primary">Add water →</button></div>
+      </form>
+      <form id="goalForm" class="goal-form">
+        <label for="dailyGoal">Daily goal (ml)</label>
+        <div class="inline"><input type="number" id="dailyGoal" min="100" max="10000" step="50" required><button type="submit" class="secondary">Update goal</button></div>
+      </form>
+      <p id="message" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+  <section class="card history">
+    <div class="history-header"><div><span class="eyebrow">TODAY</span><h2>Water log</h2></div><button type="button" class="text-button" id="clearToday">Clear today</button></div>
+    <div id="waterList" class="water-list"><p class="muted">No water logged yet.</p></div>
+  </section>
+</main>
+<script src="water.js"></script>
+</body>
+</html>
