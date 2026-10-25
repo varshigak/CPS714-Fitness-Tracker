@@ -1,7 +1,155 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Monitoring Progress | Fitness Tracker</title><link rel="stylesheet" href="progress.css"></head><body>
-<div class="menu-dropdown"><button class="menu-btn" onclick="toggleMenu()" aria-label="Open navigation menu">☰</button><div id="dropdownContent" class="dropdown-content"><a href="profile.html">👤 User Profile</a><a href="workout.html">🏋️ Workout Tracker</a><a href="progress.html">📈 Monitoring Progress</a><a href="water.html">💧 Water Intake</a><hr><button onclick="signOut()" class="dropdown-signout">Sign Out</button></div></div>
-<main class="page"><header class="heading"><span class="eyebrow">YOUR FITNESS JOURNEY</span><h1>Monitoring progress<span class="accent">.</span></h1><p>See how your effort adds up, one workout at a time.</p></header>
-<section class="stats"><article class="stat"><span>WORKOUTS LOGGED</span><strong id="totalWorkouts">0</strong><small>All time</small></article><article class="stat"><span>ACTIVE DAYS</span><strong id="activeDays">0</strong><small>Unique workout days</small></article><article class="stat"><span>TIME TRAINED</span><strong id="totalMinutes">0 <small>min</small></strong><small>Recorded duration</small></article><article class="stat"><span>THIS WEEK</span><strong id="weeklyWorkouts">0</strong><small>Workouts logged</small></article></section>
-<section class="columns"><article class="card"><div class="card-top"><div><span class="eyebrow">LAST 7 DAYS</span><h2>Weekly activity</h2></div><span class="hint">Workouts per day</span></div><div id="weeklyChart" class="chart" aria-label="Workout count for the past seven days"></div><p class="muted">Counts workouts logged on each day, not individual sets.</p></article><article class="card"><span class="eyebrow">STAY CONSISTENT</span><h2>Weekly workout goal</h2><div class="goal-number"><strong id="weeklyCount">0</strong><span> / <span id="weeklyGoalDisplay">3</span> workouts</span></div><div class="track"><div id="goalProgress"></div></div><p id="goalMessage" class="muted"></p><form id="goalForm"><label for="weeklyGoal">Your weekly goal</label><div class="inline"><input id="weeklyGoal" type="number" min="1" max="21" required><button type="submit">Save goal</button></div></form><p id="saveMessage" role="status"></p></article></section>
-<section class="card recent"><div class="card-top"><div><span class="eyebrow">YOUR HISTORY</span><h2>Recent workouts</h2></div><a class="text-link" href="workout.html">Log a workout ↗</a></div><div id="recentWorkouts"><p class="muted">No workouts recorded yet. Log one to see your progress.</p></div></section>
-</main><script src="progress.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Monitoring Progress | Fitness Tracker</title>
+    <link href="progress.css" rel="stylesheet" />
+</head>
+
+<body>
+    <div class="menu-dropdown">
+        <button aria-label="Open navigation menu"
+                class="menu-btn"
+                onclick="toggleMenu()">
+            ☰
+        </button>
+        <div class="dropdown-content" id="dropdownContent">
+            <a href="profile.html">👤 User Profile</a>
+            <a href="workout.html">🏋️ Workout Tracker</a>
+            <a href="progress.html">📈 Monitoring Progress</a>
+            <a href="water.html">💧 Water Intake</a>
+            <hr />
+            <button class="dropdown-signout" onclick="signOut()">
+                Sign Out
+            </button>
+        </div>
+    </div>
+    <main class="page">
+        <header class="heading">
+            <span class="eyebrow">YOUR FITNESS JOURNEY</span>
+            <h1>
+                Monitoring progress
+                <span class="accent">.</span>
+            </h1>
+            <p>See how your effort adds up, one workout at a time.</p>
+        </header>
+        <section class="stats">
+            <article class="stat">
+                <span>WORKOUTS LOGGED</span>
+                <strong id="totalWorkouts">0</strong>
+                <small>All time</small>
+            </article>
+            <article class="stat">
+                <span>ACTIVE DAYS</span>
+                <strong id="activeDays">0</strong>
+                <small>Unique workout days</small>
+            </article>
+            <article class="stat">
+                <span>TIME TRAINED</span>
+                <strong id="totalMinutes">
+                    0
+                    <small>min</small>
+                </strong>
+                <small>Recorded duration</small>
+            </article>
+            <article class="stat">
+                <span>THIS WEEK</span>
+                <strong id="weeklyWorkouts">0</strong>
+                <small>Workouts logged</small>
+            </article>
+        </section>
+        <article class="card">
+            <div class="card-top">
+                <div>
+                    <span class="eyebrow">LAST 7 DAYS</span>
+                    <h2>Weekly activity</h2>
+                </div>
+                <span class="hint">Workouts per day</span>
+            </div>
+            <div aria-label="Workout count for the past seven days"
+                 class="chart"
+                 id="weeklyChart">
+            </div>
+            <p class="muted">
+                Counts workouts logged on each day, not individual sets.
+            </p>
+        </article>
+        <article class="card goals-card">
+            <span class="eyebrow">STAY CONSISTENT</span>
+            <h2>Fitness goals</h2>
+            <h3>Weekly workout goal</h3>
+            <p>
+                <span id="weeklyCount">0</span>
+                /
+                <span id="weeklyGoalDisplay">3</span>
+                workouts
+            </p>
+            <div class="track">
+                <div id="goalProgress"></div>
+            </div>
+            <p class="muted" id="goalMessage"></p>
+            <form id="goalForm">
+                <label for="weeklyGoal">Your weekly goal</label>
+                <div class="inline">
+                    <input id="weeklyGoal"
+                           max="21"
+                           min="1"
+                           required
+                           type="number" />
+                    <button type="submit">Save goal</button>
+                </div>
+            </form>
+            <p id="saveMessage" role="status"></p>
+            <h3>Weekly activity goal</h3>
+            <p>
+                <span id="weeklyMinutes">0</span>
+                /
+                <span id="activityGoalDisplay">0</span>
+                minutes
+            </p>
+            <div class="track">
+                <div id="activityProgress"></div>
+            </div>
+            <form id="activityForm">
+                <label for="activityGoal">Weekly activity goal (minutes)</label>
+                <div class="inline">
+                    <input id="activityGoal" min="1" required type="number" />
+                    <button type="submit">Save goal</button>
+                </div>
+            </form>
+            <h3>Overall personal fitness goal</h3>
+            <p class="muted" id="personalGoalDisplay">No goal set.</p>
+            <form id="personalForm">
+                <label for="personalGoal">Personal fitness goal</label>
+                <div class="inline">
+                    <input id="personalGoal"
+                           placeholder="e.g. Improve flexibility"
+                           required
+                           type="text" />
+                    <button type="submit">Save goal</button>
+                </div>
+            </form>
+            <label class="checkbox-label">
+                <input id="personalGoalCompleted" type="checkbox" />
+                Completed
+            </label>
+        </article>
+        <section class="card recent">
+            <div class="card-top">
+                <div>
+                    <span class="eyebrow">YOUR HISTORY</span>
+                    <h2>Recent workouts</h2>
+                </div>
+                <a class="text-link" href="workout.html">Log a workout ↗</a>
+            </div>
+            <div id="recentWorkouts">
+                <p class="muted">
+                    No workouts recorded yet. Log one to see your progress.
+                </p>
+            </div>
+        </section>
+    </main>
+    <script src="progress.js"></script>
+</body>
+</html>

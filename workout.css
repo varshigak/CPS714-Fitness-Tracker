@@ -131,6 +131,25 @@ button:hover {
     background-color: #bd2130 !important;
 }
 
+.edit-btn {
+    position: absolute;
+    top: 12px;
+    right: 75px;
+    width: auto !important;
+    background-color: #ffc107 !important;
+    color: #ffffff;
+    border: none;
+    padding: 4px 10px !important;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: normal;
+}
+
+.edit-btn:hover {
+    background-color: #e0a800 !important;
+}
+
 .empty-msg {
     color: #888;
     font-style: italic;
