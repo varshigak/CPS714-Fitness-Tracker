@@ -3,12 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Workout History - Fitness Tracker</title>
-    <link rel="stylesheet" href="history.css">
+    <title>Workout History | Fitness Tracker</title>
+    <link rel="stylesheet" href="progress.css">
 </head>
 <body>
+
+    <!-- Top-Right Hamburger Menu -->
     <div class="menu-dropdown">
-        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        <button class="menu-btn" onclick="toggleMenu()" aria-label="Open navigation menu">☰</button>
         <div id="dropdownContent" class="dropdown-content">
             <a href="profile.html">👤 User Profile</a>
             <a href="workout.html">🏋️ Workout Tracker</a>
@@ -16,17 +18,37 @@
             <a href="history.html">📋 Workout History</a>
             <a href="water.html">💧 Water Intake</a>
             <a href="routines.html">📅 Workout Routines</a>
+            <a href="weight.html">⚖️ Track Weight</a>
             <hr>
             <button onclick="signOut()" class="dropdown-signout">Sign Out</button>
         </div>
     </div>
-    <div class="history-container">
-        <h1>Workout History</h1>
-        <p class="subtitle">View your previously logged exercises.</p>
-        <div id="workoutList">
-            <p class="empty-msg">No workouts logged yet.</p>
-        </div>
-    </div>
+
+    <main class="page">
+        <!-- Header -->
+        <header class="heading">
+            <span class="eyebrow">EXERCISE LOGS</span>
+            <h1>Workout History<span class="accent">.</span></h1>
+            <p>Review your past exercise sessions, logged volume, and completed workouts.</p>
+        </header>
+
+        <!-- Main Card Container -->
+        <article class="card">
+            <div class="card-top">
+                <div>
+                    <span class="eyebrow">YOUR RECORDS</span>
+                    <h2>Past sessions</h2>
+                </div>
+                <a class="text-link" href="workout.html">Log new workout ↗</a>
+            </div>
+
+            <!-- List of Previously Logged Workouts -->
+            <div id="workoutList" style="margin-top: 20px;">
+                <p class="muted">No workouts logged yet. Log one to see your progress.</p>
+            </div>
+        </article>
+    </main>
+
     <script src="history.js"></script>
 </body>
 </html>
