@@ -30,7 +30,6 @@ workoutForm.addEventListener("submit", function(event) {
 
     let exerciseType = document.getElementById("exerciseType").value;
     
-    // If 'Other' selected, use custom text input value
     if (exerciseType === "Other") {
         exerciseType = document.getElementById("customExercise").value.trim() || "Custom Exercise";
     }
@@ -52,7 +51,6 @@ workoutForm.addEventListener("submit", function(event) {
         distance: distance
     };
 
-    // Get current user's saved workouts
     const savedWorkouts = localStorage.getItem(currentUser + "_Workouts");
     let workouts = savedWorkouts ? JSON.parse(savedWorkouts) : [];
 
@@ -60,7 +58,7 @@ workoutForm.addEventListener("submit", function(event) {
     localStorage.setItem(currentUser + "_Workouts", JSON.stringify(workouts));
 
     workoutForm.reset();
-    checkCustomExercise(); // Reset custom input visibility
+    checkCustomExercise();
     
     message.textContent = "Workout logged successfully!";
     setTimeout(() => { message.textContent = ""; }, 3000);
@@ -68,28 +66,42 @@ workoutForm.addEventListener("submit", function(event) {
     loadWorkouts();
 });
 
-// Load and render user's logged workouts
+// Load and render user's logged workouts matching fancy styling
 function loadWorkouts() {
     const savedWorkouts = localStorage.getItem(currentUser + "_Workouts");
     let workouts = savedWorkouts ? JSON.parse(savedWorkouts) : [];
 
     if (workouts.length === 0) {
-        workoutList.innerHTML = '<p class="empty-msg">No workouts logged yet.</p>';
+        workoutList.innerHTML = '<p class="muted">No workouts logged yet. Log one to see your progress.</p>';
         return;
     }
 
     workoutList.innerHTML = "";
     workouts.slice().reverse().forEach(workout => {
-        const card = document.createElement("div");
-        card.className = "workout-card";
-        card.innerHTML = `
-            <h3>${workout.exerciseType} <span style="font-size:12px; color:#777; font-weight:normal;">(${workout.date})</span></h3>
-            <p><strong>Sets:</strong> ${workout.sets} | <strong>Reps:</strong> ${workout.reps} | <strong>Weight:</strong> ${workout.weight} kg</p>
-            <p><strong>Duration:</strong> ${workout.duration} mins | <strong>Distance:</strong> ${workout.distance} km</p>
-            <button class="edit-btn" onclick="editWorkout(${workout.id})">Edit</button>
-            <button class="delete-btn" onclick="deleteWorkout(${workout.id})">Delete</button>
+        const row = document.createElement("div");
+        row.className = "workout-row";
+        row.style.padding = "15px 0";
+        row.style.borderBottom = "1px solid #edf1eb";
+        row.style.display = "flex";
+        row.style.justifyContent = "space-between";
+        row.style.alignItems = "flex-start";
+
+        row.innerHTML = `
+            <div>
+                <div class="workout-name" style="font-weight: 700; font-size: 16px; color: #202820;">${workout.exerciseType}</div>
+                <div class="workout-meta" style="font-size: 12px; color: #8a988d; margin-top: 4px;">
+                    ${workout.date} · ${workout.duration} min · ${workout.distance} km
+                </div>
+                <div style="font-size: 13px; color: #445048; margin-top: 6px;">
+                    Sets: ${workout.sets} | Reps: ${workout.reps} | Weight: ${workout.weight} kg
+                </div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <button onclick="editWorkout(${workout.id})" style="background: #ffc107; color: #222; border: none; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 700;">Edit</button>
+                <button onclick="deleteWorkout(${workout.id})" style="background: #dc3545; color: white; border: none; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 700;">Delete</button>
+            </div>
         `;
-        workoutList.appendChild(card);
+        workoutList.appendChild(row);
     });
 }
 
@@ -102,12 +114,10 @@ function editWorkout(id) {
     const workoutToEdit = workouts.find(w => w.id === id);
     if (!workoutToEdit) return;
 
-    // Populate form fields
     const exerciseSelect = document.getElementById("exerciseType");
     const customGroup = document.getElementById("customExerciseGroup");
     const customInput = document.getElementById("customExercise");
 
-    // Check if it's in the dropdown options or custom
     let optionExists = false;
     for (let i = 0; i < exerciseSelect.options.length; i++) {
         if (exerciseSelect.options[i].value === workoutToEdit.exerciseType) {
@@ -134,19 +144,24 @@ function editWorkout(id) {
     document.getElementById("duration").value = workoutToEdit.duration;
     document.getElementById("distance").value = workoutToEdit.distance;
 
-    // Delete the old workout so saving submits it as an updated entry
     deleteWorkout(id);
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// Delete workout by ID
+// Delete workout by ID with confirmation prompt
 function deleteWorkout(id) {
-    const savedWorkouts = localStorage.getItem(currentUser + "_Workouts");
-    if (savedWorkouts) {
-        let workouts = JSON.parse(savedWorkouts);
-        workouts = workouts.filter(w => w.id !== id);
-        localStorage.setItem(currentUser + "_Workouts", JSON.stringify(workouts));
-        loadWorkouts();
+    // Show a confirmation dialog box
+    const userConfirmed = confirm("Are you sure you want to delete this workout?");
+    
+    // If the user clicks "OK", proceed with deletion
+    if (userConfirmed) {
+        const savedWorkouts = localStorage.getItem(currentUser + "_Workouts");
+        if (savedWorkouts) {
+            let workouts = JSON.parse(savedWorkouts);
+            workouts = workouts.filter(w => w.id !== id);
+            localStorage.setItem(currentUser + "_Workouts", JSON.stringify(workouts));
+            loadWorkouts();
+        }
     }
 }
 
