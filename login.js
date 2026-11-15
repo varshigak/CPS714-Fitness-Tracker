@@ -27,13 +27,20 @@ function goBack() {
     message.textContent = "";
 }
 
-// Handle Sign Up (Captures user input and sets up initial profile correctly)
+// Handle Sign Up (Validates password match and sets up initial profile)
 signupForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
     const name = document.getElementById("signupName").value;
     const email = document.getElementById("signupEmail").value;
     const password = document.getElementById("signupPassword").value;
+    const confirmPassword = document.getElementById("signupConfirmPassword").value;
+
+    if (password !== confirmPassword) {
+        message.style.color = "#dc3545";
+        message.textContent = "Passwords do not match! Please check and try again.";
+        return;
+    }
 
     const existingUser = localStorage.getItem(email);
     if (existingUser) {
@@ -46,7 +53,7 @@ signupForm.addEventListener("submit", function(event) {
     const userData = { name, email, password };
     localStorage.setItem(email, JSON.stringify(userData));
     
-    // Save initial profile using the name provided during signup (leaving numeric fields open or default for user to fill)
+    // Save initial profile
     const initialProfile = {
         name: name,
         age: "",
