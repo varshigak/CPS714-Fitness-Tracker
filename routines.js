@@ -8,9 +8,10 @@ if (!currentUser || localStorage.getItem("isLoggedIn") !== "true") {
     window.location.href = "login.html";
 }
 
-let exercises = [];
+let currentExercises = [];
+let editingIndex = null; // Track if we are editing an existing routine
 
-// Add exercise to routine
+// Add exercise to current routine draft
 function addExercise() {
     const name = document.getElementById("exerciseName").value;
     const sets = document.getElementById("sets").value;
@@ -22,13 +23,12 @@ function addExercise() {
         return;
     }
     
-    const exercise = {
+    currentExercises.push({
         name: name,
         sets: sets,
         reps: reps
-    };
+    });
     
-    exercises.push(exercise);
     document.getElementById("exerciseName").value = "";
     document.getElementById("sets").value = "";
     document.getElementById("reps").value = "";
@@ -41,11 +41,11 @@ function addExercise() {
 function displayExercises() {
     exerciseList.innerHTML = "";
     
-    if (exercises.length === 0) {
+    if (currentExercises.length === 0) {
         return;
     }
 
-    exercises.forEach(function(exercise, index) {
+    currentExercises.forEach(function(exercise, index) {
         const item = document.createElement("div");
         item.style.display = "flex";
         item.style.justifyContent = "space-between";
@@ -65,44 +65,54 @@ function displayExercises() {
 }
 
 function removeExercise(index) {
-    exercises.splice(index, 1);
+    currentExercises.splice(index, 1);
     displayExercises();
 }
 
-// Save routine
+// Save or Update Routine
 routineForm.addEventListener("submit", function(event) {
     event.preventDefault();
     const name = document.getElementById("routineName").value;
     
-    if (exercises.length === 0) {
+    if (currentExercises.length === 0) {
         message.style.color = "#dc3545";
         message.textContent = "Please add at least one exercise.";
         return;
     }
     
-    const routine = {
-        name: name,
-        exercises: exercises
-    };
-    
     const savedRoutines = localStorage.getItem(currentUser + "_Routines");
     let routines = savedRoutines ? JSON.parse(savedRoutines) : [];
     
-    routines.push(routine);
+    if (editingIndex !== null) {
+        // Update existing routine
+        routines[editingIndex] = {
+            name: name,
+            exercises: [...currentExercises]
+        };
+        editingIndex = null;
+        document.querySelector("#routineForm button[type='submit']").textContent = "Save Routine";
+    } else {
+        // Create new routine
+        routines.push({
+            name: name,
+            exercises: [...currentExercises]
+        });
+    }
+    
     localStorage.setItem(currentUser + "_Routines", JSON.stringify(routines));
     
     routineForm.reset();
-    exercises = [];
+    currentExercises = [];
     displayExercises();
     
     message.style.color = "#347c54";
-    message.textContent = "Routine saved successfully!";
+    message.textContent = editingIndex !== null ? "Routine updated successfully!" : "Routine saved successfully!";
     setTimeout(() => { message.textContent = ""; }, 3000);
     
     loadRoutines();
 });
 
-// Display saved routines
+// Display saved routines with matching Workout Tracker Edit/Delete button styles
 function loadRoutines() {
     const savedRoutines = localStorage.getItem(currentUser + "_Routines");
     let routines = savedRoutines ? JSON.parse(savedRoutines) : [];
@@ -129,15 +139,34 @@ function loadRoutines() {
                 <div style="font-weight: 700; font-size: 16px; color: #202820; margin-bottom: 4px;">${routine.name}</div>
                 ${exercisesHtml}
             </div>
-            <button onclick="deleteRoutine(${index})" style="background: #dc3545; color: white; border: none; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 700;">Delete</button>
+            <div style="display: flex; gap: 8px;">
+                <button type="button" onclick="editRoutine(${index})" style="background: #ffc107; color: #222; border: none; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 700;">Edit</button>
+                <button type="button" onclick="deleteRoutine(${index})" style="background: #dc3545; color: white; border: none; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 700;">Delete</button>
+            </div>
         `;
         
         routineList.appendChild(card);
     });
 }
 
-// Delete routine with confirmation prompt
-function deleteRoutine(index) {
+// Populate form to edit a routine
+window.editRoutine = function(index) {
+    const savedRoutines = localStorage.getItem(currentUser + "_Routines");
+    let routines = savedRoutines ? JSON.parse(savedRoutines) : [];
+    const routine = routines[index];
+    
+    if (routine) {
+        document.getElementById("routineName").value = routine.name;
+        currentExercises = [...routine.exercises];
+        displayExercises();
+        editingIndex = index;
+        document.querySelector("#routineForm button[type='submit']").textContent = "Update Routine";
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+}
+
+// Delete routine with confirmation prompt (Sprint 3 safety standard)
+window.deleteRoutine = function(index) {
     const userConfirmed = confirm("Are you sure you want to delete this workout routine?");
     if (userConfirmed) {
         const savedRoutines = localStorage.getItem(currentUser + "_Routines");
