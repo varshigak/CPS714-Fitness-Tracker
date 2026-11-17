@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress Charts | Fitness Tracker</title>
+    <link rel="stylesheet" href="charts.css">
+</head>
+<body>
+    <div class="menu-dropdown">
+        <button class="menu-btn" id="menuButton" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+        <div class="dropdown-content" id="dropdownContent">
+            <a href="profile.html">👤 User Profile</a>
+            <a href="workout.html">🏋️ Workout Tracker</a>
+            <a href="progress.html">📈 Monitoring Progress</a>
+            <a href="charts.html" aria-current="page">📊 Progress Charts</a>
+            <a href="history.html">📋 Workout History</a>
+            <a href="water.html">💧 Water Intake</a>
+            <hr>
+            <button class="dropdown-signout" id="signoutButton">Sign Out</button>
+        </div>
+    </div>
+
+    <main class="page">
+        <header class="heading">
+            <span class="eyebrow">YOUR FITNESS JOURNEY</span>
+            <h1>Progress charts<span class="accent">.</span></h1>
+            <p>A clearer view of your workouts, goals, and daily hydration.</p>
+        </header>
+
+        <section class="stats" aria-label="Workout overview">
+            <article class="stat">
+                <span>WORKOUTS COMPLETED</span>
+                <strong id="totalWorkouts">0</strong>
+                <small>All time</small>
+            </article>
+            <article class="stat">
+                <span>WORKOUT MINUTES</span>
+                <strong><span id="totalMinutes">0</span><small> min</small></strong>
+                <small>Recorded duration</small>
+            </article>
+            <article class="stat">
+                <span>AVERAGE DURATION</span>
+                <strong><span id="averageDuration">0</span><small> min</small></strong>
+                <small>Per logged workout</small>
+            </article>
+            <article class="stat">
+                <span>WEEKLY GOAL</span>
+                <strong id="goalPercent">0%</strong>
+                <small id="goalSummary">Set a workout goal to track progress</small>
+            </article>
+        </section>
+
+        <section class="card chart-card">
+            <div class="card-top">
+                <div>
+                    <span class="eyebrow">WORKOUT ACTIVITY</span>
+                    <h2>Workouts over time</h2>
+                </div>
+                <div class="segmented" role="group" aria-label="Workout chart time range">
+                    <button class="range-button is-active" type="button" data-range="weekly" aria-pressed="true">Weekly</button>
+                    <button class="range-button" type="button" data-range="monthly" aria-pressed="false">Monthly</button>
+                </div>
+            </div>
+            <p class="chart-caption" id="activityCaption">Workouts logged each day over the last 7 days</p>
+            <div class="chart-wrap" id="activityChart" role="img" aria-label="Workout activity chart"></div>
+            <p class="empty-state" id="workoutEmpty" hidden>
+                <strong>Your workout story starts here.</strong>
+                Log a workout to see your activity take shape in this chart.
+                <a href="workout.html">Log a workout ↗</a>
+            </p>
+        </section>
+
+        <section class="card chart-card">
+            <div class="card-top">
+                <div>
+                    <span class="eyebrow">TIME WELL SPENT</span>
+                    <h2>Workout duration</h2>
+                </div>
+                <span class="hint" id="durationTotal">0 minutes recorded</span>
+            </div>
+            <p class="chart-caption" id="durationCaption">Total workout minutes by day over the last 7 days</p>
+            <div class="chart-wrap" id="durationChart" role="img" aria-label="Workout duration chart"></div>
+            <p class="empty-state" id="durationEmpty" hidden>
+                <strong>No workout durations to chart yet.</strong>
+                Durations are shown here when you add them while logging a workout.
+                <a href="workout.html">Log a workout ↗</a>
+            </p>
+        </section>
+
+        <section class="card goals-card">
+            <div class="card-top">
+                <div>
+                    <span class="eyebrow">STAY CONSISTENT</span>
+                    <h2>Fitness goal progress</h2>
+                </div>
+                <a class="text-link" href="progress.html">Manage goals ↗</a>
+            </div>
+            <div class="goal-list" id="goalList"></div>
+        </section>
+
+        <section class="card chart-card water-card">
+            <div class="card-top">
+                <div>
+                    <span class="eyebrow">DAILY WELLNESS</span>
+                    <h2>Water intake</h2>
+                </div>
+                <span class="hint" id="waterGoalLabel">Daily goal: 2,000 ml</span>
+            </div>
+            <p class="chart-caption">Daily water logged compared with your goal over the last 7 days</p>
+            <div class="chart-wrap" id="waterChart" role="img" aria-label="Daily water intake compared with goal"></div>
+            <p class="empty-state" id="waterEmpty" hidden>
+                <strong>No water intake recorded yet.</strong>
+                Log your daily intake to see how it compares with your hydration goal.
+                <a href="water.html">Log water intake ↗</a>
+            </p>
+        </section>
+    </main>
+    <script src="charts.js"></script>
+</body>
+</html>
