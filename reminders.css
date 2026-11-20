@@ -1,0 +1,83 @@
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce5dd;
+    border-radius: 10px;
+    font: inherit;
+    background: white;
+}
+
+.save-btn {
+    width: 100%;
+    background: #253d30;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+.save-btn:hover {
+    background: #365744;
+}
+
+#message {
+    margin-top: 12px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.reminder-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #edf1eb;
+}
+
+.reminder-row p {
+    color: #445048;
+    font-size: 13px;
+    margin: 6px 0;
+}
+
+.reminder-row small {
+    color: #718078;
+}
+
+.delete-btn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    padding: 8px 12px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.delete-btn:hover {
+    background: #b52b39;
+}
+
+@media (max-width: 700px) {
+    .reminder-row {
+        align-items: flex-start;
+    }
+}

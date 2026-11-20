@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Reminders | Fitness Tracker</title>
+        <link rel="stylesheet" href="progress.css">
+        <link rel="stylesheet" href="reminders.css">
+    </head>
+    <body>
+        <div class="menu-dropdown">
+            <button class="menu-btn" onclick="toggleMenu()" aria-label="Open navigation menu">☰</button>
+            <div id="dropdownContent" class="dropdown-content">
+                <a href="profile.html">👤 User Profile</a>
+                <a href="workout.html">🏋️ Workout Tracker</a>
+                <a href="routines.html">📅 Workout Routines</a>
+                <a href="progress.html">📈 Monitoring Progress</a>
+                <a href="history.html">📋 Workout History</a>
+                <a href="water.html">💧 Water Intake</a>
+                <a href="weight.html">⚖️ Track Weight</a>
+                <a href="reminders.html">🔔 Reminders</a>
+                <hr>
+                <button onclick="signOut()" class="dropdown-signout">Sign Out</button>
+            </div>
+        </div>
+        <main class="page">
+            <header class="heading">
+                <span class="eyebrow">STAY ON TRACK</span>
+                <h1>Reminders<span class="accent">.</span></h1>
+                <p>Schedule reminders for your workouts and fitness objectives.</p>
+            </header>
+            <div class="columns" style="grid-template-columns: 1fr 1.3fr;">
+                <article class="card">
+                    <span class="eyebrow">NEW REMINDER</span>
+                    <h2>Create reminder</h2>
+                    <form id="reminderForm">
+                        <div class="form-group">
+                            <label for="reminderName">Reminder Name</label>
+                            <input type="text" id="reminderName" placeholder="e.g. Evening Workout" maxlength="100" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reminderType">Reminder Type</label>
+                            <select id="reminderType" required>
+                                <option value="Workout">Workout</option>
+                                <option value="Fitness Goal">Fitness Goal</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="reminderDate">Date</label>
+                            <input type="date" id="reminderDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reminderTime">Time</label>
+                            <input type="time" id="reminderTime" required>
+                        </div>
+                        <button type="submit" class="save-btn">Save Reminder</button>
+                        <p id="message" role="status"></p>
+                    </form>
+                </article>
+                <article class="card">
+                    <span class="eyebrow">YOUR REMINDERS</span>
+                    <h2>Saved reminders</h2>
+                    <div id="reminderList">
+                        <p class="muted">No reminders saved yet.</p>
+                    </div>
+                </article>
+            </div>
+        </main>
+        <script src="reminders.js"></script>
+    </body>
+</html>

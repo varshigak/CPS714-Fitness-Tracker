@@ -9,23 +9,30 @@
 
 <body>
     <div class="menu-dropdown">
-        <button aria-label="Open navigation menu"
-                class="menu-btn"
-                onclick="toggleMenu()">
-            ☰
+    <button aria-label="Open navigation menu"
+            class="menu-btn"
+            onclick="toggleMenu()">
+        ☰
+    </button>
+
+    <div class="dropdown-content" id="dropdownContent">
+        <a href="profile.html">👤 User Profile</a>
+        <a href="workout.html">🏋️ Workout Tracker</a>
+        <a href="routines.html">📅 Workout Routines</a>
+        <a href="progress.html">📈 Monitoring Progress</a>
+        <a href="charts.html">📊 Progress Charts</a>
+        <a href="history.html">📋 Workout History</a>
+        <a href="water.html">💧 Water Intake</a>
+        <a href="weight.html">⚖️ Track Weight</a>
+        <a href="reminders.html">🔔 Reminders</a>
+
+        <hr />
+
+        <button class="dropdown-signout" onclick="signOut()">
+            Sign Out
         </button>
-        <div class="dropdown-content" id="dropdownContent">
-            <a href="profile.html">👤 User Profile</a>
-            <a href="workout.html">🏋️ Workout Tracker</a>
-            <a href="progress.html">📈 Monitoring Progress</a>
-            <a href="charts.html">📊 Progress Charts</a>
-            <a href="water.html">💧 Water Intake</a>
-            <hr />
-            <button class="dropdown-signout" onclick="signOut()">
-                Sign Out
-            </button>
-        </div>
     </div>
+</div>
     <main class="page">
         <header class="heading">
             <span class="eyebrow">YOUR FITNESS JOURNEY</span>
@@ -58,6 +65,11 @@
                 <span>THIS WEEK</span>
                 <strong id="weeklyWorkouts">0</strong>
                 <small>Workouts logged</small>
+            </article>
+            <article class="stat">
+                <span>CURRENT STREAK</span>
+                <strong id="currentStreak">0 <small>days</small></strong>
+                <small id="longestStreakLabel">Best: 0 days</small>
             </article>
         </section>
         <article class="card">

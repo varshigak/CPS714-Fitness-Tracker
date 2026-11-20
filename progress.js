@@ -66,6 +66,72 @@ const activeDays = new Set(
     .map((workout) => dateKey(workout.parsedDate)),
 ).size;
 
+// Calculate Current & Longest Workout Streaks (R15)
+function calculateStreaks(datedList) {
+  const uniqueKeys = [
+    ...new Set(
+      datedList
+        .filter((w) => w.parsedDate)
+        .map((w) => dateKey(w.parsedDate)),
+    ),
+  ].sort(); // Ascending YYYY-MM-DD
+
+  if (uniqueKeys.length === 0) {
+    return { current: 0, longest: 0 };
+  }
+
+  // Calculate longest streak across all logged dates
+  let longest = 1;
+  let running = 1;
+
+  for (let i = 1; i < uniqueKeys.length; i++) {
+    const prev = new Date(uniqueKeys[i - 1] + "T00:00:00");
+    const curr = new Date(uniqueKeys[i] + "T00:00:00");
+    const diffDays = Math.round((curr - prev) / 86400000);
+
+    if (diffDays === 1) {
+      running++;
+      if (running > longest) longest = running;
+    } else {
+      running = 1;
+    }
+  }
+
+  // Calculate current active streak (counts if user worked out today or yesterday)
+  const todayKey = dateKey(today);
+  const yesterdayDate = new Date(
+    today.getFullYear(),
+    today.getMonth(),
+    today.getDate() - 1,
+  );
+  const yesterdayKey = dateKey(yesterdayDate);
+
+  let current = 0;
+  let cursor = null;
+
+  if (uniqueKeys.includes(todayKey)) {
+    cursor = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  } else if (uniqueKeys.includes(yesterdayKey)) {
+    cursor = yesterdayDate;
+  }
+
+  if (cursor) {
+    const keySet = new Set(uniqueKeys);
+    while (keySet.has(dateKey(cursor))) {
+      current++;
+      cursor.setDate(cursor.getDate() - 1);
+    }
+  }
+
+  return { current, longest };
+}
+
+const streaks = calculateStreaks(datedWorkouts);
+document.getElementById("currentStreak").innerHTML =
+  streaks.current + (streaks.current === 1 ? " <small>day</small>" : " <small>days</small>");
+document.getElementById("longestStreakLabel").textContent =
+  "Best: " + streaks.longest + (streaks.longest === 1 ? " day" : " days");
+
 const minutes = workouts.reduce(
   (sum, workout) => sum + (Number(workout.duration) || 0),
   0,

@@ -3,119 +3,139 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Workout Logging - Fitness Tracker</title>
-    <link rel="stylesheet" href="workout.css">
+    <title>Workout Tracker | Fitness Tracker</title>
+    <link rel="stylesheet" href="progress.css">
 </head>
 <body>
 
-    <!-- Hamburger Menu (Matches profile.html layout) -->
+    <!-- Top-Right Hamburger Menu -->
     <div class="menu-dropdown">
-        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        <button class="menu-btn" onclick="toggleMenu()" aria-label="Open navigation menu">☰</button>
         <div id="dropdownContent" class="dropdown-content">
             <a href="profile.html">👤 User Profile</a>
             <a href="workout.html">🏋️ Workout Tracker</a>
+            <a href="routines.html">📅 Workout Routines</a>
             <a href="progress.html">📈 Monitoring Progress</a>
             <a href="charts.html">📊 Progress Charts</a>
             <a href="history.html">📋 Workout History</a>
+            <a href="water.html">💧 Water Intake</a>
+            <a href="weight.html">⚖️ Track Weight</a>
+            <a href="reminders.html">🔔 Reminders</a>
             <hr>
             <button onclick="signOut()" class="dropdown-signout">Sign Out</button>
         </div>
     </div>
 
-    <!-- Workout Logging Container -->
-    <div class="workout-container">
-        <h1>Workout Logging</h1>
-        <p class="subtitle">Record your daily exercise details and track workouts.</p>
+    <main class="page">
+        <!-- Header -->
+        <header class="heading">
+            <span class="eyebrow">ACTIVITY MANAGEMENT</span>
+            <h1>Workout Tracker<span class="accent">.</span></h1>
+            <p>Record your daily exercise details, sets, reps, and performance metrics.</p>
+        </header>
 
-        <!-- Form to log exercise details -->
-<form id="workoutForm">
-    <div class="form-group">
-        <label for="exerciseType">Exercise Name</label>
-        <select id="exerciseType" required onchange="checkCustomExercise()">
-            <option value="">Select an exercise</option>
+        <!-- Main Layout Grid -->
+        <div class="columns" style="grid-template-columns: 1fr 1.3fr;">
             
-            <optgroup label="Strength & Weightlifting">
-                <option value="Bench Press">Bench Press</option>
-                <option value="Squats">Squats</option>
-                <option value="Deadlift">Deadlift</option>
-                <option value="Overhead Press">Overhead Press</option>
-                <option value="Dumbbell Curl">Dumbbell Curl</option>
-                <option value="Barbell Row">Barbell Row</option>
-                <option value="Leg Press">Leg Press</option>
-                <option value="Lat Pulldown">Lat Pulldown</option>
-            </optgroup>
+            <!-- Left Card: Workout Logging Form -->
+            <article class="card">
+                <span class="eyebrow">NEW ENTRY</span>
+                <h2>Log a workout</h2>
 
-            <optgroup label="Cardio">
-                <option value="Running">Running</option>
-                <option value="Cycling">Cycling</option>
-                <option value="Treadmill">Treadmill</option>
-                <option value="Swimming">Swimming</option>
-                <option value="Walking">Walking</option>
-                <option value="Jump Rope">Jump Rope</option>
-                <option value="Elliptical">Elliptical</option>
-            </optgroup>
+                <form id="workoutForm" style="margin-top: 20px;">
+                    <div style="margin-bottom: 15px;">
+                        <label for="exerciseType" style="display:block; font-size:12px; font-weight:700; margin-bottom:6px;">Exercise Name</label>
+                        <select id="exerciseType" required onchange="checkCustomExercise()" style="width:100%; border:1px solid #dce5dd; border-radius:10px; padding:12px; font:inherit; background:white;">
+                            <option value="">Select an exercise</option>
+                            
+                            <optgroup label="Strength & Weightlifting">
+                                <option value="Bench Press">Bench Press</option>
+                                <option value="Squats">Squats</option>
+                                <option value="Deadlift">Deadlift</option>
+                                <option value="Overhead Press">Overhead Press</option>
+                                <option value="Dumbbell Curl">Dumbbell Curl</option>
+                                <option value="Barbell Row">Barbell Row</option>
+                                <option value="Leg Press">Leg Press</option>
+                                <option value="Lat Pulldown">Lat Pulldown</option>
+                            </optgroup>
 
-            <optgroup label="Bodyweight & Calisthenics">
-                <option value="Push-ups">Push-ups</option>
-                <option value="Pull-ups">Pull-ups</option>
-                <option value="Dips">Dips</option>
-                <option value="Planks">Planks</option>
-                <option value="Burpees">Burpees</option>
-            </optgroup>
+                            <optgroup label="Cardio">
+                                <option value="Running">Running</option>
+                                <option value="Cycling">Cycling</option>
+                                <option value="Treadmill">Treadmill</option>
+                                <option value="Swimming">Swimming</option>
+                                <option value="Walking">Walking</option>
+                                <option value="Jump Rope">Jump Rope</option>
+                                <option value="Elliptical">Elliptical</option>
+                            </optgroup>
 
-            <optgroup label="Other">
-                <option value="Other">Other (Custom Exercise)</option>
-            </optgroup>
-        </select>
-    </div>
+                            <optgroup label="Bodyweight & Calisthenics">
+                                <option value="Push-ups">Push-ups</option>
+                                <option value="Pull-ups">Pull-ups</option>
+                                <option value="Dips">Dips</option>
+                                <option value="Planks">Planks</option>
+                                <option value="Burpees">Burpees</option>
+                            </optgroup>
 
-    <!-- Hidden custom text field, shown only when 'Other' is selected -->
-    <div class="form-group" id="customExerciseGroup" style="display: none;">
-        <label for="customExercise">Custom Exercise Name</label>
-        <input type="text" id="customExercise" placeholder="Enter exercise name">
-    </div>
+                            <optgroup label="Other">
+                                <option value="Other">Other (Custom Exercise)</option>
+                            </optgroup>
+                        </select>
+                    </div>
 
-    <div class="form-row">
-        <div class="form-group">
-            <label for="sets">Sets</label>
-            <input type="number" id="sets" placeholder="0" min="0">
+                    <!-- Hidden custom text field, shown only when 'Other' is selected -->
+                    <div class="form-group" id="customExerciseGroup" style="display: none; margin-bottom: 15px;">
+                        <label for="customExercise" style="display:block; font-size:12px; font-weight:700; margin-bottom:6px;">Custom Exercise Name</label>
+                        <input type="text" id="customExercise" placeholder="Enter exercise name" style="width:100%; border:1px solid #dce5dd; border-radius:10px; padding:12px; font:inherit;">
+                    </div>
+
+                    <div style="display: flex; gap: 12px; margin-bottom: 15px;">
+                        <div style="flex: 1;">
+                            <label for="sets" style="display:block; font-size:12px; font-weight:700; margin-bottom:6px;">Sets</label>
+                            <input type="number" id="sets" placeholder="0" min="0" style="width:100%; border:1px solid #dce5dd; border-radius:10px; padding:12px; font:inherit;">
+                        </div>
+                        <div style="flex: 1;">
+                            <label for="reps" style="display:block; font-size:12px; font-weight:700; margin-bottom:6px;">Reps</label>
+                            <input type="number" id="reps" placeholder="0" min="0" style="width:100%; border:1px solid #dce5dd; border-radius:10px; padding:12px; font:inherit;">
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 12px; margin-bottom: 15px;">
+                        <div style="flex: 1;">
+                            <label for="weight" style="display:block; font-size:12px; font-weight:700; margin-bottom:6px;">Weight (kg)</label>
+                            <input type="number" id="weight" placeholder="0" min="0" step="0.5" style="width:100%; border:1px solid #dce5dd; border-radius:10px; padding:12px; font:inherit;">
+                        </div>
+                        <div style="flex: 1;">
+                            <label for="duration" style="display:block; font-size:12px; font-weight:700; margin-bottom:6px;">Duration (mins)</label>
+                            <input type="number" id="duration" placeholder="0" min="0" style="width:100%; border:1px solid #dce5dd; border-radius:10px; padding:12px; font:inherit;">
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <label for="distance" style="display:block; font-size:12px; font-weight:700; margin-bottom:6px;">Distance (km)</label>
+                        <input type="number" id="distance" placeholder="0" min="0" step="0.1" style="width:100%; border:1px solid #dce5dd; border-radius:10px; padding:12px; font:inherit;">
+                    </div>
+
+                    <button type="submit" style="width:100%; cursor:pointer; font:inherit; border:0; border-radius:10px; padding:12px 16px; background:#253d30; color:white; font-weight:700;">Log Workout</button>
+                    <p id="message" style="font-size:12px; color:#347c54; margin-top:12px; text-align:center; font-weight: bold;"></p>
+                </form>
+            </article>
+
+            <!-- Right Card: Logged Workouts History & Management -->
+            <article class="card">
+                <div class="card-top">
+                    <div>
+                        <span class="eyebrow">YOUR HISTORY</span>
+                        <h2>Logged workouts</h2>
+                    </div>
+                </div>
+                <div id="workoutList" style="margin-top: 20px;">
+                    <p class="muted">No workouts logged yet. Log one to see your progress.</p>
+                </div>
+            </article>
+
         </div>
-
-        <div class="form-group">
-            <label for="reps">Reps</label>
-            <input type="number" id="reps" placeholder="0" min="0">
-        </div>
-    </div>
-
-    <div class="form-row">
-        <div class="form-group">
-            <label for="weight">Weight (kg)</label>
-            <input type="number" id="weight" placeholder="0" min="0" step="0.5">
-        </div>
-
-        <div class="form-group">
-            <label for="duration">Duration (mins)</label>
-            <input type="number" id="duration" placeholder="0" min="0">
-        </div>
-    </div>
-
-    <div class="form-group">
-        <label for="distance">Distance (km)</label>
-        <input type="number" id="distance" placeholder="0" min="0" step="0.1">
-    </div>
-
-    <button type="submit">Log Workout</button>
-    <p id="message"></p>
-</form>
-
-        <!-- Display section for recorded workouts -->
-        <div class="workout-history">
-            <h2>Logged Workouts</h2>
-            <div id="workoutList">
-                <p class="empty-msg">No workouts logged yet.</p>
-            </div>
-        </div>
-    </div>
+    </main>
 
     <script src="workout.js"></script>
 </body>
